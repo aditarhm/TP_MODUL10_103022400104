@@ -1,0 +1,11 @@
+{
+  "version": 2,
+  "dgSpecHash": "ktFM0kxcYuI=",
+  "success": true,
+  "projectFilePath": "C:\\Users\\ACER\\source\\repos\\TP_MODUL10_103022400104\\TP_MODUL10_103022400104\\TP_MODUL10_103022400104.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\ACER\\.nuget\\packages\\microsoft.aspnetcore.openapi\\10.0.5\\microsoft.aspnetcore.openapi.10.0.5.nupkg.sha512",
+    "C:\\Users\\ACER\\.nuget\\packages\\microsoft.openapi\\2.0.0\\microsoft.openapi.2.0.0.nupkg.sha512"
+  ],
+  "logs": []
+}
