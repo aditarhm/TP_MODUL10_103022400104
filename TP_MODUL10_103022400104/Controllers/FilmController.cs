@@ -1,44 +1,90 @@
 ﻿using Microsoft.AspNetCore.Mvc;
-using TP_MODUL10_103022400104;
+using TP_MODUL10_103022400104.Models;
 
 namespace TP_MODUL10_103022400104.Controllers
 {
-    [Route("api/[controller]")]
     [ApiController]
+    [Route("api/[controller]")]
     public class FilmController : ControllerBase
     {
-        private static List<Film> daftarFilm = new List<Film>
+        // static list film
+        private static List<Film> films = new List<Film>
         {
-            new Film("Inception", "Christopher Nolan", "2010", "Sci-Fi", "9.0"),
-            new Film("Interstellar", "Christopher Nolan", "2014", "Sci-Fi", "8.7"),
-            new Film("Parasite", "Bong Joon-ho", "2019", "Thriller", "8.6")
+            new Film
+            {
+                Judul = "Inception",
+                Sutradara = "Christopher Nolan",
+                Tahun = "2010",
+                Genre = "Sci-Fi",
+                Rating = "9.0"
+            },
+
+            new Film
+            {
+                Judul = "Interstellar",
+                Sutradara = "Christopher Nolan",
+                Tahun = "2014",
+                Genre = "Sci-Fi",
+                Rating = "8.7"
+            },
+
+            new Film
+            {
+                Judul = "Parasite",
+                Sutradara = "Bong Joon-ho",
+                Tahun = "2019",
+                Genre = "Thriller",
+                Rating = "8.6"
+            }
         };
 
+        
         [HttpGet]
-        public IEnumerable<Film> Get()
+        public ActionResult<List<Film>> GetAllFilms()
         {
-            return daftarFilm;
+            return Ok(films);
         }
 
-        [HttpGet("{id}")]
-        public ActionResult<Film> Get(int id)
+
+        [HttpGet("{index}")]
+        public ActionResult<Film> GetFilm(int index)
         {
-            if (id < 0 || id >= daftarFilm.Count) return NotFound();
-            return daftarFilm[id];
+            if (index < 0 || index >= films.Count)
+            {
+                return NotFound("Film tidak ditemukan");
+            }
+
+            return Ok(films[index]);
         }
 
+        
         [HttpPost]
-        public void Post([FromBody] Film filmBaru)
+        public ActionResult AddFilm(Film film)
         {
-            daftarFilm.Add(filmBaru);
+            films.Add(film);
+
+            return Ok(new
+            {
+                message = "Film berhasil ditambahkan",
+                data = film
+            });
         }
 
-        [HttpDelete("{id}")]
-        public IActionResult Delete(int id)
+        
+        [HttpDelete("{index}")]
+        public ActionResult DeleteFilm(int index)
         {
-            if (id < 0 || id >= daftarFilm.Count) return NotFound();
-            daftarFilm.RemoveAt(id);
-            return Ok();
+            if (index < 0 || index >= films.Count)
+            {
+                return NotFound("Film tidak ditemukan");
+            }
+
+            films.RemoveAt(index);
+
+            return Ok(new
+            {
+                message = "Film berhasil dihapus"
+            });
         }
     }
 }
